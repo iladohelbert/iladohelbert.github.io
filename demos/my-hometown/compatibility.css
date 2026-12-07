@@ -1,0 +1,62 @@
+/* Compatibility corrections for the original Hilongos pages. */
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #006c95; outline-offset: 3px; }
+html { scroll-padding-top: 8rem; }
+#navBar { display: flex; flex-wrap: wrap; }
+#navBar a { padding: .85rem clamp(.35rem, 2vw, 1.65rem); }
+.demo-return {
+  position: fixed;
+  z-index: 1100;
+  right: .65rem;
+  bottom: .65rem;
+  padding: .45rem .65rem;
+  border-radius: .35rem;
+  background: #0d312e;
+  color: white;
+  font: .85rem/1.4 system-ui, sans-serif;
+}
+.demo-return a { color: inherit; }
+.demo-return span { margin-left: .55rem; }
+.town-content { width: calc(100% - 309px) !important; max-width: 1040px; height: auto !important; padding-bottom: 5rem; }
+.town-about { width: calc(100% - 20px) !important; }
+.town-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.town-sidebar { z-index: 1; }
+.map-reference figure { margin: 1rem; text-align: center; }
+.map-reference img { max-height: 390px; object-fit: contain; }
+.map-reference a, .destination-links a { color: #102e31; text-underline-offset: .16em; }
+.tourist-map { overflow: visible !important; height: auto !important; padding-bottom: 3rem; }
+.tourist-image { display: block; height: auto !important; aspect-ratio: 810 / 484; }
+.destination-links { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; padding-inline-start: 1.8rem; }
+[data-page="index"] body { margin: 0; background: #080f12; padding-bottom: 4rem; color: #fff6da; }
+[data-page="index"] .front-background, [data-page="index"] .front-gradient { display: none; }
+[data-page="index"] #FrontPageGif { display: block; height: auto; max-height: 74vh; object-fit: cover; }
+[data-page="index"] h3 { position: static !important; text-align: center; }
+[data-page="index"] #locationLogo { display: none; }
+[data-page="index"] p { position: static !important; max-width: 70ch; margin: 1rem auto !important; padding-inline: 1.25rem; }
+[data-page="index"] .front-enter {
+  position: static !important;
+  display: table;
+  margin: 1.5rem auto .75rem;
+  text-decoration: none;
+}
+@media (max-width: 86rem) {
+  [data-page="map"] .map-reference, [data-page="map"] .tourist-map {
+    position: relative !important; inset: auto !important; width: auto !important;
+    height: auto !important; padding: .5rem 1rem 1rem; margin: .7rem 0;
+  }
+  [data-page="map"] #navBar { position: sticky; top: 0; }
+  [data-page="map"] #topCover { display: none; }
+}
+@media (max-width: 52rem) {
+  #navBar { position: sticky; top: 0; }
+  #topCover { display: none; }
+  .town-sidebar, .town-content {
+    position: relative !important; inset: auto !important; width: auto !important; height: auto !important;
+  }
+  .town-sidebar { padding: .35rem 1rem; margin-block: .8rem; }
+  .town-sidebar h4 { margin-block: .3rem; }
+  .town-sidebar ul { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; }
+  .town-content { overflow: visible !important; padding-inline: .3rem; }
+  [data-page="index"] #MunicipalityOfHilongosLogo { width: 50px; top: .6rem; right: .6rem; }
+  .demo-return span { display: none; }
+}

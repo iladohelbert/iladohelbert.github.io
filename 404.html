@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page Not Found | Helbert Ilado</title>
+  <style>
+    :root { color-scheme: dark; background: #101821; color: #eff8fc; font: 1rem/1.55 system-ui, sans-serif; }
+    body { max-width: 38rem; margin: 12vh auto; padding: 0 1rem; }
+    h1 { font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.1; margin-bottom: 1rem; }
+    p { color: #b2c6d0; }
+    a { color: #65e8c1; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #65e8c1; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page Not Found</h1>
+    <p>The link may have changed. You can return to the portfolio homepage.</p>
+    <a href="/" id="portfolio-home">Return to the Portfolio</a>
+  </main>
+  <script type="module">
+    const link = document.getElementById('portfolio-home');
+    const parts = location.pathname.split('/').filter(Boolean).slice(0, -1);
+    const candidates = ['/', ...parts.map((_, index) => '/' + parts.slice(0, index + 1).join('/') + '/')].reverse();
+    const detection = Promise.all(candidates.map(async (base) => {
+      try {
+        const response = await fetch(base + 'portfolio-root.txt', { redirect: 'error' });
+        return response.ok && (await response.text()).trim() === 'helbert-ilado-portfolio-v3' ? base : null;
+      } catch {
+        return null;
+      }
+    })).then((matches) => {
+      link.href = matches.find(Boolean) ?? '/';
+      return link.href;
+    });
+    link.addEventListener('click', async (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      location.assign(await detection);
+    });
+  </script>
+</body>
+</html>

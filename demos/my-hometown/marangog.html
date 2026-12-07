@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-demo="town" data-page="marangog">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hometown: Hilongos | Academic Demo</title>
+    <link rel="shortcut icon" href="media/favicon.webp" type="image/webp">
+
+    <style>
+      #grad1 {
+        position: absolute;
+        height: 1000px;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        background-image: linear-gradient(#84d1f0, rgba(255, 255, 255, 0.548));
+      }
+
+      #navBar {
+        position: fixed;
+        list-style-type: none;
+        background-color: #0d312e;
+        padding: 0px;
+        overflow: hidden;
+        margin: 0px;
+        right: 10px;
+        left: 10px;
+        z-index: 1000;
+      }
+
+      .navBut {
+        float: left;
+      }
+
+      .navBut a {
+        display: block;
+        text-decoration: none;
+        color: white;
+        padding: 20px 30px;
+        text-align: center;
+      }
+
+      .navBut a:hover {
+        background-color: rgb(54, 87, 102);
+      }
+
+      .conText a {
+        color: beige;
+        font-family: sans-serif;
+        font-size: 17px;
+        line-height: 35px;
+      }
+
+      #topCover {
+        position: fixed;
+        background-color: #84d1f0;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        height: 70px;
+      }
+    </style>
+  <link rel="stylesheet" href="compatibility.css"></head>
+  <body>
+    <div id="grad1"></div>
+
+    <!-- navigation bar -->
+    <ul id="navBar">
+      <li class="navBut"><a href="index.html">Exit</a></li>
+      <li class="navBut"><a href="menu.html">Home</a></li>
+      <li class="navBut"><a href="map.html">Map</a></li>
+      <li class="navBut">
+        <a href="https://www.facebook.com/HilongosTourism?mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer">Hilongos Tourism Facebook Page</a>
+      </li>
+      <li class="navBut" style="float: right">
+        <a href="about.html">About</a>
+      </li>
+    </ul>
+
+    <!-- content table -->
+    <div style="position: relative">
+      <div style="
+          position: absolute;
+          position: fixed;
+          background-image: linear-gradient(
+            #188378,
+            rgba(120, 120, 216, 0.288)
+          );
+          top: 72px;
+          left: 10px;
+          width: 282px;
+          height: 560px;
+          box-shadow: 3px 3px 3px 3px black;
+        " class="town-sidebar">
+        <h4 style="
+            text-align: center;
+            color: aliceblue;
+            font-size: larger;
+            font-family: sans-serif;
+          ">
+          Information
+        </h4>
+
+        <ul id="content">
+          <li class="conText"><a href="#desc">Description</a></li>
+          <li class="conText"><a href="#photos">Photos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- content -->
+    <div style="position: relative">
+      <div style="
+          position: absolute;
+          overflow: hidden;
+          width: 1038px;
+          height: 3730px;
+          top: 64px;
+          left: 295px;
+          background-color: rgba(255, 255, 255, 0);
+        " class="town-content">
+        <img src="media/marangog-cover.webp" alt="Adoration Monastery of Our Lady" style="width: 100%" width="1540" height="865" loading="lazy">
+
+        <!-- intro -->
+        <hr style="background-color: gray; height: 1.5px; width: 95%">
+        <h1 id="desc" style="text-align: center; font-family: Arial">
+          <br><br><br>Adoration Monastery of Our Lady of Marangog
+        </h1>
+        <blockquote style="text-indent: 2em; text-align: justify; font-size: larger">
+          The Adoration Monastery of Our Lady of Marangog is one of the most
+          peaceful and spiritual places in Hilongos, Leyte. It is home to the
+          Pink Sisters, a congregation known for their life of silence, prayer,
+          and perpetual adoration of the Blessed Sacrament. Visitors are
+          welcomed by a serene atmosphere surrounded by lush greenery and a
+          simple yet beautiful chapel that inspires reverence. Many pilgrims and
+          tourists come to the monastery to pray, meditate, or simply experience
+          its calming environment. The place has become a sanctuary for those
+          seeking solace, healing, and a deeper connection with God. Aside from
+          its religious significance, the monastery is admired for its tranquil
+          setting, away from the hustle and bustle of the town center. Devotees
+          often attend masses and join in the quiet adoration led by the
+          sisters. Its peaceful surroundings and spiritual ambiance make it an
+          ideal destination for retreats and moments of personal reflection. The
+          monastery has become a cherished part of Hilongos’ cultural and
+          spiritual identity. For many, a visit to the Adoration Monastery is
+          not only a religious journey but also an opportunity to find peace and
+          inspiration.
+        </blockquote>
+
+        <h2 id="photos" style="text-align: center; font-family: Arial">
+          <br><br><br>Photos
+        </h2>
+        <img src="media/marangog-1.webp" alt="Marangog" style="width: 100%" width="1540" height="1155" loading="lazy">
+        <img src="media/marangog-2.webp" alt="Marangog" style="width: 100%" width="1300" height="1300" loading="lazy">
+        <img src="media/marangog-3.webp" alt="Marangog" style="width: 100%" width="1540" height="1155" loading="lazy">
+      </div>
+    </div>
+
+    <div id="topCover"></div>
+  <aside class="demo-return" aria-label="Portfolio navigation"><a href="../../projects/my-hometown/index.html">Back to portfolio</a><span>Original academic project</span></aside></body>
+</html>

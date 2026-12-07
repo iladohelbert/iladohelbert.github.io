@@ -1,0 +1,53 @@
+/* Compatibility corrections for the original Gem project. */
+:focus-visible { outline: 3px solid #47572d; outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+body { padding-bottom: 4rem; }
+.demo-return {
+  position: fixed;
+  z-index: 20;
+  bottom: .65rem;
+  right: .65rem;
+  padding: .45rem .65rem;
+  border-radius: .35rem;
+  background: #3f4f44;
+  color: white;
+  font: .85rem/1.4 system-ui, sans-serif;
+}
+.demo-return a { color: inherit; }
+.demo-return span { margin-left: .55rem; }
+@media (max-width: 87rem) {
+  html { scroll-padding-top: 1rem; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body > div, body > div > div, body > div > header, body > div > footer {
+    position: relative !important;
+    inset: auto !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+  body > .header { display: flow-root; padding: 1rem; text-align: center; }
+  body > .header h1 { margin: .35rem 0 !important; font-size: clamp(2.5rem, 9vw, 4.4rem) !important; }
+  body > .header h2 { margin: .3rem 0 !important; }
+  body > div:nth-of-type(2) > div:first-of-type { margin: .5rem auto !important; }
+  body h2 { position: static !important; }
+  body img[src*="gem-heading"] { position: static !important; display: block; margin: .65rem auto; width: min(42vw, 230px) !important; }
+  #navBar { display: flex; justify-content: center; flex-wrap: wrap; }
+  .navBut { float: none; padding: 0; }
+  .navBut a { padding: .5rem .6rem; }
+  .section {
+    position: static !important;
+    max-width: 100%;
+    width: auto !important;
+    height: auto !important;
+    box-sizing: border-box;
+    margin: 1.25rem auto !important;
+  }
+  .section img[src*="paws"] { display: none; }
+  .GemDisplay { position: static !important; display: block; width: min(70vw, 360px) !important; margin: 1rem auto; }
+  .food { overflow: auto; }
+  .food td, .food th { padding: .4rem; overflow-wrap: anywhere; }
+  .gallery-container { text-align: center; padding: .75rem; }
+  .gallery-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-items: center; gap: .5rem; }
+  .gallery-grid a img { margin: 0 !important; }
+  .lightbox { position: fixed !important; inset: 0 !important; }
+  .demo-return span { display: none; }
+}

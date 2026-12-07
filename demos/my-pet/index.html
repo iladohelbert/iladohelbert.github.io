@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-demo="pet" data-page="index">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pet: Gem | Academic Demo</title>
+    <link rel="shortcut icon" href="media/favicon1.webp" type="image/webp">
+    <link rel="stylesheet" href="original.css">
+    <style>
+      .header:hover {
+        transform: scale(1.02);
+        transition: transform 0.3s ease;
+      }
+
+      .header img:hover {
+        transform: rotate(-5deg) scale(1.05);
+        transition: transform 0.4s ease;
+      }
+
+      .GemDisplay:hover{
+         transform: rotate(-5deg) scale(1.1);
+        transition: transform 0.4s ease;
+      }
+
+      .section:hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transform: scale(1.01);
+        box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      /*Food Plan Div*/
+      .food {
+        width: 90%;
+        height: 500px;
+        top: 880px;
+        left: 40px;
+      }
+
+      ol li:hover {
+        padding-left: 10px;
+        border-radius: 5px;
+        transition: padding-left 0.3s ease;
+      }
+      
+      /* Gallery styles */
+      .gallery-container {
+        position: absolute;
+        background-color: #fdefc6;
+        width: 90%;
+        min-height: 500px;
+        top: 2100px;
+        border-radius: 15px;
+        box-shadow: 5px 5px 15px #3f4f44;
+        margin: 25px;
+        left: 28px;
+        padding: 20px;
+      }
+
+      .gallery-container h2 {
+        text-align: center;
+        font-family: verdana; color: #3f4f44; text-align: center
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .gallery-grid img{
+        width: 50px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .gallery-grid img:hover {
+        transform: scale(1.05);
+        box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        padding-top: 60px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+
+      .lightbox img {
+        display: block;
+        margin: auto;
+        max-width: 80%;
+        max-height: 80%;
+        border-radius: 12px;
+      }
+
+      .lightbox:target {
+        display: block;
+      }
+
+      .close {
+        position: absolute;
+        top: 30px;
+        right: 50px;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .close:hover {
+        color: #f4d793;
+      }
+
+      .Gem {
+        font-weight: bold;
+        font-size:medium;
+      }
+
+      #Special{
+        font-weight: bold;
+        font-size:medium;
+      }
+    </style>
+  <link rel="stylesheet" href="compatibility.css"></head>
+  <body>
+
+    <!-- Heading -->
+    <div class="header" style="
+        position: absolute;
+        background-color: #889e73;
+        width: 1320px;
+        height: 200px;
+        left: 15px;
+        top: 3px;
+        border-radius: 15px;
+        z-index: 10;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      ">
+      <h1 style="
+          font-family: Arial Black, sans-serif;
+          font-size: 75px;
+          color: #fff6da;
+          margin-top: 100px;
+          margin-left: 305px;
+          text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+        ">
+        MY PET
+      </h1>
+      <div style="
+          position: absolute;
+          background-color: #a94a4a;
+          width: 1320px;
+          height: 50px;
+          top: 185px;
+        ">
+        <h2 style="
+            position: absolute;
+            color: #fff6da;
+            font-size: 38px;
+            top: -27px;
+            left: 800px;
+          ">
+          GEM
+        </h2>
+      </div>
+      <img src="media/gem-heading.webp" alt="Gem Picture" style="
+          position: absolute;
+          width: 250px;
+          left: 575px;
+          top: -2px;
+          filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        " width="1300" height="1300">
+    </div>
+
+    <!-- Content -->
+    <div style="
+        position: absolute;
+        background-color: #fff6da;
+        width: 1345px;
+        height: 2740px;
+        left: 0px;
+        top: 0px;
+      ">
+      <div style="
+          background-color: #689b8a;
+          width: 1320px;
+          height: 35px;
+          border-radius: 6px;
+          margin-top: 235px;
+          position: sticky;
+          top: 0;
+          margin-left: 15px;
+          z-index: 1;
+        ">
+        <!-- navigation bar -->
+        <ul id="navBar">
+          <li class="navBut"><a href="#about">ABOUT GEM</a></li>
+          <li class="navBut"><a href="#foodPlan">WEEKLY FOOD PLAN</a></li>
+          <li class="navBut"><a href="#routine">DAILY ROUTINE</a></li>
+          <li class="navBut"><a href="#gallery">GALLERY</a></li>
+        </ul>
+      </div>
+
+      <!-- All About Gem -->
+      <img src="media/about.webp" alt="Gem About" style="width: 3px" width="1300" height="1300" loading="lazy">
+      <hr id="about" style="margin-top: -30px; border: none">
+      <div class="section about" style="
+          position: absolute;
+          background-color: #fdefc6;
+          width: 50%;
+          height: 500px;
+          top: 290px;
+          border-radius: 15px;
+          box-shadow: 5px 5px 15px #3f4f44;
+          margin: 25px;
+          left: 3px;
+        ">
+        <h2 style="text-align: center; font-family: verdana; color: #3f4f44">
+          All About Gem
+        </h2>
+        <dl style="
+            font-family: verdana;
+            color: #3f4f44;
+            text-align: justify;
+            font-size: 16.5px;
+          ">
+          <dt style="font-weight: 600">Gem</dt>
+          <dd style="margin-right: 25px">
+            <span class="Gem" style="font-style: italic;">Gem is my adorable male Shih Tzu</span>, full of energy and charm. He has a
+            soft white and brown coat that's impossible not to cuddle. Gem loves
+            attention, and he <span id="Special" style="font-style: italic;">has a special way of making everyone smile</span> with
+            his playful antics.
+          </dd>
+        </dl>
+        <ul style="
+            font-family: verdana;
+            color: #3f4f44;
+            text-align: left;
+            font-size: 15px;
+            margin-left: -40px;
+          ">
+          <li style="font-weight: 600; list-style: none">Basic Information</li>
+          <ul style="list-style-type: disc">
+            <br>
+            <li>Name: Gem</li>
+            <ul style="list-style-type: circle">
+              <li>Nickname: Ge</li>
+            </ul>
+            <br>
+            <li>Breed: Shih Tzu</li>
+            <br>
+            <li>Gender: Male</li>
+            <br>
+            <li>Age: 3 years old</li>
+            <br>
+            <li>Color: White</li>
+            <br>
+            <li>Height: 25cm</li>
+            <br>
+            <li>Weight: 6kg</li>
+          </ul>
+        </ul>
+        <img src="media/paws.webp" alt="PAWS" style="position: absolute; width: 335px;left: 330px; top: 170px;" width="512" height="512" loading="lazy">
+      </div>
+      <img class="GemDisplay" src="media/about.webp" alt="About Gem" style="width: 550px; left: 750px; position: absolute; top: 285px;" width="1300" height="1300" loading="lazy">
+
+      <!-- Gem's Weekly Food Plan -->
+      <hr id="foodPlan" style="margin-top: 580px; border: none">
+      <div class="section food" style="
+          position: absolute;
+          background-color: #fdefc6;
+          width: 90%;
+          height: 500px;
+          top: 880px;
+          border-radius: 15px;
+          box-shadow: 5px 5px 15px #3f4f44;
+          margin: 25px;
+          left: 40px;
+        ">
+        <table style="
+            top: 300px;
+            font-family: verdana;
+            color: #3f4f44;
+          " border="1">
+          <caption style="font-family: verdana; color: #3f4f44">
+            <h2>Gem's Weekly Food Plan</h2><br>
+          </caption>
+          <!-- Colgroup -->
+          <colgroup>
+            <col style="background: rgb(230, 135, 135)">
+            <col style="background: #889e73">
+            <col style="background: #689b8a">
+            <col style="background: #f4d793">
+          </colgroup>
+          <!-- Header with colspan and rowspan -->
+          <tr>
+            <th rowspan="2">Day</th>
+            <th colspan="3" style="background-color: #556b2f">
+              Meals
+            </th>
+          </tr>
+          <tr>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+          </tr>
+          <!-- Body rows -->
+          <tr>
+            <th>Monday
+            </th><td>Boiled Chicken + Rice</td>
+            <td>Tilapia (flaked) + Carrots</td>
+            <td>Beef Liver (small portion)</td>
+          </tr>
+          <tr>
+            <th>Tuesday
+            </th><td>Scrambled Egg (plain)</td>
+            <td>Chicken Broth + Rice</td>
+            <td>Dog Kibble + Pumpkin</td>
+          </tr>
+          <tr>
+            <th>Wednesday
+            </th><td>Saging na Saba (mashed)</td>
+            <td>Boiled Chicken + Malunggay</td>
+            <td>Fish + Rice</td>
+          </tr>
+          <tr>
+            <th>Thursday
+            </th><td>Dog Biscuits + Milk (lactose-free)</td>
+            <td>Rice + Kalabasa + Chicken</td>
+            <td>Pork (lean, boiled) + Rice</td>
+          </tr>
+          <tr>
+            <th>Friday
+            </th><td>Rice + Small Egg</td>
+            <td>Chicken Gizzard + Rice</td>
+            <td>Fish (Bangus, boneless) + Carrots</td>
+          </tr>
+          <tr>
+            <th>Saturday
+            </th><td>Boiled Sweet Potato (Kamote)</td>
+            <td>Rice + Chicken Adobo (no soy, garlic)</td>
+            <td>Dog Food + Kalabasa</td>
+          </tr>
+          <tr>
+            <th>Sunday
+            </th><td>Special Brunch: Chicken + Rice + Veggies</td>
+            <td colspan="2" style="background-color: rgb(230, 135, 135); text-align: center">
+              Cheat Day Feast (mix of chicken, fish &amp; treats)
+            </td>
+          </tr>
+        </table>
+      </div>
+      <img class="GemDisplay" src="media/cutie-removebg-preview.webp" alt="Gem Routine" style="position: absolute; width: 550px; left: 45px; top: 1470px;" width="509" height="490" loading="lazy">
+
+      <!-- Gem's Daily Routine -->
+      <hr id="routine" style="margin-top: 600px; border: none">
+      <div class="section routine" style="
+          position: absolute;
+          background-color: #fdefc6;
+          width: 50%;
+          height: 500px;
+          top: 1470px;
+          border-radius: 15px;
+          box-shadow: 5px 5px 15px #3f4f44;
+          margin: 25px;
+          left: 580px;
+        ">
+        <h2 style="font-family: verdana; color: #3f4f44; text-align: center">
+          Gem's Daily Routine
+        </h2>
+        <ol type="I" style="font-size: 20px; color: #203126">
+          <li>
+            <strong>Morning</strong>
+            <ol type="i">
+              <li>Breakfast (kibble with a treat)</li>
+              <li>Short walk in the garden (10-15 minutes)</li>
+              <li>Playtime with squeaky toys</li>
+              <li>Grooming session: brush coat</li>
+            </ol>
+          </li>
+          <li>
+            <strong>Afternoon</strong>
+            <ol type="i" start="5">
+              <li>Lunch</li>
+              <li>Indoor playtime: fetch or tug toys</li>
+              <li>Snack or small treat</li>
+            </ol>
+          </li>
+          <li>
+            <strong>Evening</strong>
+            <ol type="i" start="9">
+              <li>Short walk or play in the yard</li>
+              <li>Dinner (kibble and occasional treat)</li>
+              <li>Cuddle time with family</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      
+      <!-- Gem's Gallery -->
+      <hr id="gallery" style="margin-top: 610px; border: none">
+      <div class="section gallery-container">
+        <h2>Gem's Gallery</h2>
+        <dl style="
+            font-family: verdana;
+            color: #3f4f44;
+            text-align: justify;
+            font-size: 16.5px;
+          ">
+          <dt style="font-weight:600;">Gallery Description</dt>
+          <br>
+          <dt style="font-weight: 600;">Cute Shots</dt>
+          <dd>Adorable moments that capture charm and sweetness</dd>
+          <br>
+          <dt style="font-weight: 600;">Random Pics</dt>
+          <dd>Fun and natural snapshots taken in everyday situations.</dd>
+        </dl>
+        <div class="gallery-grid">
+          <a href="#img1"><img src="media/shi.webp" alt="Gem 1" style="margin-top: 50px;" width="800" height="533" loading="lazy"></a>
+          <a href="#img2"><img src="media/tzu.webp" alt="Gem 2" style="margin-top: 40px;" width="600" height="450" loading="lazy"></a>
+          <a href="#img3"><img src="media/whiteback-1.webp" alt="Gem 3" style="margin-top: 30px;" width="552" height="451" loading="lazy"></a>
+          <a href="#img4"><img src="media/cutie.webp" alt="Gem 4" style="margin-top: 15px;" width="533" height="513" loading="lazy"></a>
+        </div>
+      </div>
+
+      <!-- Lightbox Modals -->
+      <div id="img1" class="lightbox">
+        <a href="#gallery" class="close">×</a>
+        <img src="media/shi.webp" alt="Gem 1" width="800" height="533" loading="lazy">
+      </div>
+      <div id="img2" class="lightbox">
+        <a href="#gallery" class="close">×</a>
+        <img src="media/tzu.webp" alt="Gem 2" width="600" height="450" loading="lazy">
+      </div>
+      <div id="img3" class="lightbox">
+        <a href="#gallery" class="close">×</a>
+        <img src="media/whiteback-1.webp" alt="Gem 3" width="552" height="451" loading="lazy">
+      </div>
+      <div id="img4" class="lightbox">
+        <a href="#gallery" class="close">×</a>
+        <img src="media/cutie.webp" alt="Gem 4" width="533" height="513" loading="lazy">
+      </div>
+      <div style="
+          position: absolute;
+          background-color: #a94a4af6;
+          width: 1351px;
+          height: 40px;
+          top: 2700px;
+        "><h4 style="text-align: center; margin-top: 5px; color:#d6cbaa"><q>Dogs are not our whole life, but they make our lives whole.</q> <br>-Rodger A. Caras</h4>
+    </div>
+  </div><aside class="demo-return" aria-label="Portfolio navigation"><a href="../../projects/my-pet/index.html">Back to portfolio</a><span>Original academic project</span></aside></body>
+</html>

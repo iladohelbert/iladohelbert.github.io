@@ -1,0 +1,66 @@
+/* Navigation Bar */
+#navBar {
+  list-style-type: none;
+  padding: 5px 0px;
+}
+.navBut {
+  float: left;
+  padding: 2px 78px;
+}
+.navBut a {
+  display: block;
+  text-decoration: none;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  padding: 3px 26.6px;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.navBut:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.conText a {
+  color: beige;
+  font-family: sans-serif;
+  font-size: 17px;
+  line-height: 35px;
+}
+
+/* Food Plan */
+.food table {
+  border-collapse: separate;
+  border-spacing: 1px;
+  width: 90%;
+  margin: 18px auto;
+  font-size: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.food caption h2 {
+  margin: 0;
+  padding: 8px;
+  color: #2c3e30;
+}
+.food th,
+.food td {
+  padding: 10px;
+  text-align: center;
+}
+.food th {
+  background-color: #556b2f;
+  color: white;
+  text-transform: uppercase;
+}
+.food tr:hover td {
+  background-color: rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+}
+.food .cheat {
+  background-color: #a27b5c;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+}

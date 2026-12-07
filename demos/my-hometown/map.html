@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-demo="town" data-page="map">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hometown: Hilongos | Academic Demo</title>
+    <link rel="shortcut icon" href="media/favicon.webp" type="image/webp">
+
+    <style>
+      #grad1 {
+        position: absolute;
+        height: 1000px;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        background-image: linear-gradient(#84d1f0, rgba(255, 255, 255, 0.548));
+      }
+
+      #navBar {
+        position: fixed;
+        list-style-type: none;
+        background-color: #0d312e;
+        padding: 0px;
+        overflow: hidden;
+        margin: 0px;
+        right: 10px;
+        left: 10px;
+        z-index: 1000;
+      }
+
+      .navBut {
+        float: left;
+      }
+
+      .navBut a {
+        display: block;
+        text-decoration: none;
+        color: white;
+        padding: 20px 30px;
+        text-align: center;
+      }
+
+      .navBut a:hover {
+        background-color: rgb(54, 87, 102);
+      }
+    </style>
+  <link rel="stylesheet" href="compatibility.css"><script src="map-scale.js" defer></script></head>
+  <body style="overflow: hidden">
+    <div id="grad1"></div>
+
+    <!-- navigation bar -->
+    <ul id="navBar">
+      <li class="navBut"><a href="index.html">Exit</a></li>
+      <li class="navBut"><a href="menu.html">Home</a></li>
+      <li class="navBut"><a href="map.html">Map</a></li>
+      <li class="navBut">
+        <a href="https://www.facebook.com/HilongosTourism?mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer">Hilongos Tourism Facebook Page</a>
+      </li>
+      <li class="navBut" style="float: right">
+        <a href="about.html">About</a>
+      </li>
+    </ul>
+
+    <!-- google map -->
+    <div style="position: relative">
+      <div style="
+          position: absolute;
+          position: fixed;
+          background-image: linear-gradient(
+            #188378,
+            rgba(120, 120, 216, 0.288)
+          );
+          top: 72px;
+          left: 10px;
+          width: 38.5%;
+          height: 560px;
+          box-shadow: 3px 3px 3px 3px black;
+        " class="map-reference">
+        <h4 style="
+            text-align: center;
+            color: aliceblue;
+            font-size: larger;
+            font-family: sans-serif;
+          ">
+          Hilongos, Leyte Google Map
+        </h4>
+
+        <figure><img src="media/geo-map.webp" alt="Original Leyte location map" width="1114" height="1300" loading="lazy"><figcaption><a href="https://www.google.com/maps/search/?api=1&amp;query=Hilongos%2C+Leyte">Open Hilongos in Google Maps</a></figcaption></figure></div>
+    </div>
+
+    <!-- tourist spot -->
+    <div style="position: relative">
+      <div style="
+          position: absolute;
+          overflow: hidden;
+          width: 60%;
+          height: 560px;
+          top: 64px;
+          left: 538px;
+          box-shadow: 3px 3px 3px 3px black;
+          background-image: linear-gradient(
+            #188378,
+            rgba(120, 120, 216, 0.288)
+          );
+        " class="tourist-map">
+        <h4 style="
+            text-align: center;
+            color: aliceblue;
+            font-size: larger;
+            font-family: sans-serif;
+          ">
+          <img src="media/tourist-spot-location-logo.webp" alt="Tourist Spot Location Logo" style="
+              float: left;
+              width: 25px;
+              margin-left: -25px;
+              margin-top: -4px;
+              position: absolute;
+            " width="512" height="512" loading="lazy">
+          Tourist Spots
+        </h4>
+
+        <!-- image map -->
+        <img src="media/hilongos-map.webp" alt="Hilongos Map" style="width: 810px; height: 484px" usemap="#touristSpot" width="810" height="484" loading="lazy" class="tourist-image">
+
+        <map name="touristSpot">
+          <area shape="poly" coords="590,190,702, 190, 746,103,633,103" href="fluminis.html" alt="Fluminis Parcum">
+          <area shape="circle" coords="394,100,11" href="marangog.html" alt="Adoration Monastery of Our Lady of Marangog">
+          <area shape="rect" coords="20,359,137,437" href="baywalk.html" alt="Hilongos Bay Walk">
+        </map>
+      <ul class="destination-links"><li><a href="fluminis.html">Fluminis Parcum</a></li><li><a href="marangog.html">Adoration Monastery of Our Lady of Marangog</a></li><li><a href="baywalk.html">Hilongos Baywalk</a></li></ul></div>
+    </div>
+
+    <div id="topCover"></div>
+  <aside class="demo-return" aria-label="Portfolio navigation"><a href="../../projects/my-hometown/index.html">Back to portfolio</a><span>Original academic project</span></aside></body>
+</html>
